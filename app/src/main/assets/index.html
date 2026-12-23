@@ -1,0 +1,115 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MJH AI</title><link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script><style>
+*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;background:radial-gradient(circle at 90% 0,#31206655,transparent 45%),radial-gradient(circle at 0 90%,#0e749033,transparent 45%),#0B1120;color:#e2e8f0;font:15px/1.65 Inter,'Hind Siliguri',sans-serif}
+button,input,select,textarea{font:inherit;color:inherit;background:#17223a;border:1px solid #38bdf82e;border-radius:12px;padding:8px 12px}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+header{margin:8px;padding:10px;border:1px solid #38bdf83a;border-radius:18px;background:#0f172ad9;display:grid;grid-template-columns:auto 1fr auto auto auto;gap:8px;align-items:center}header img{width:42px}small{display:inline-block;color:#4ade80;background:#22c55e1a;border-radius:20px;padding:0 9px;font-size:11px}
+#chip{grid-column:1/3;justify-self:start;font-size:13px;max-width:100%;overflow:hidden;white-space:nowrap}#web{grid-column:3;font-size:13px;padding:4px 8px}#web.on{background:#0e7490}.acts button{font-size:12px;padding:2px 10px;margin-right:6px}#mode{grid-column:4/6;font-size:13px}.ic{width:40px;height:40px;padding:0}
+#chat{flex:1;overflow:auto;padding:4px 12px}.m{margin:14px 0;white-space:pre-wrap;overflow-wrap:anywhere}.user{margin-left:18%;padding:10px 14px;background:linear-gradient(135deg,#273458,#312e81);border-radius:18px 18px 4px 18px}
+.model::before{content:'';display:block;width:26px;height:26px;background:url(icon.svg) center/cover;margin-bottom:4px}.m img{max-width:100%;max-height:220px;border-radius:12px;display:block}
+pre{background:#050a18;border:1px solid #38bdf833;padding:10px;border-radius:14px;overflow:auto;white-space:pre;font:13px 'JetBrains Mono',monospace}pre button{float:right;font-size:12px;padding:2px 10px}.k{color:#c084fc}.s{color:#4ade80}.c{color:#64748b}.katex-display{overflow-x:auto;overflow-y:hidden;margin:6px 0}
+.bar{margin:6px 10px 0;padding:6px;display:flex;gap:4px;align-items:center;border:1px solid #38bdf83a;border-radius:28px;background:#0f172ae6}.bar .ic{background:none;border:0;width:36px;flex:none}#q{flex:1;min-width:0;resize:none;border-radius:20px}
+#send,#go{background:linear-gradient(135deg,#22d3ee,#8b5cf6);border:0;color:#fff;font-weight:600}.bar #send{background:linear-gradient(135deg,#22d3ee,#8b5cf6);border-radius:50%;width:42px;height:42px}.bar #send.stop{background:#dc2626}
+#thumb{padding:0 14px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px}#thumb img{height:64px;border-radius:10px}
+#splash{position:fixed;inset:0;z-index:5;background:#0B1120;display:flex;flex-direction:column;align-items:center;overflow:auto;padding:24px;text-align:center}#splash>img{width:130px;margin-top:auto;filter:drop-shadow(0 0 28px #6366f1aa)}h1{margin:8px 0 0;font-size:38px;background:linear-gradient(90deg,#22d3ee,#a855f7);-webkit-background-clip:text;color:transparent}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:400px;margin:16px 0}.grid button{padding:18px 6px;border-radius:18px;color:#a5f3fc}.grid svg{display:block;width:34px;height:34px;margin:0 auto 8px}#go{width:100%;max-width:400px;padding:13px;margin-bottom:auto}
+dialog{width:92%;max-width:460px;background:#0F172A;color:inherit;border:1px solid #38bdf855;border-radius:20px}dialog input,dialog textarea{width:100%;margin:4px 0}footer{text-align:center;font-size:11px;color:#94a3b8;padding:5px}:focus-visible{outline:2px solid #22d3ee}
+</style></head><body>
+<div id="splash"><img src="icon.svg" alt=""><h1>MJH AI</h1><p>আপনার personal AI assistant<br><b>Welcome back, MJH Boss</b></p><div class="grid"><button data-ask="আমাকে code লিখতে সাহায্য করো: "><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Code Architect</button><button data-ask="@image"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6"/></svg>Vision Lens</button><button data-ask="এই বিষয়টা বিস্তারিত বিশ্লেষণ করো: "><svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l5 5"/></svg>Deep Research</button><button data-ask="@agent"><svg viewBox="0 0 24 24"><path d="M5 9h14v10H5zM12 5v4M9 13h.01M15 13h.01"/></svg>Agent Terminal</button></div><button id="go">Launch Workspace</button><footer>Developed by MJH</footer></div><header><img src="icon.svg" alt=""><div><b>MJH AI</b><br><small id="badge"></small></div><button class="ic" id="new" aria-label="New chat"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="ic" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"/></svg></button><button class="ic" id="hist" aria-label="Chat history">☰</button><button id="chip"></button><button id="web">Web</button><select id="mode"><option value="direct">Direct</option><option value="agent">Agent</option></select></header>
+<main id="chat"></main><div id="thumb"></div>
+<div class="bar"><button class="ic" id="camb" aria-label="Camera"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6"/></svg></button><button class="ic" id="pick" aria-label="Gallery"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01"/></svg></button><button class="ic" id="mic" aria-label="Voice"><svg viewBox="0 0 24 24"><path d="M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><textarea id="q" rows="1" placeholder="Ask MJH AI"></textarea><button class="ic" id="send" aria-label="Send or stop"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-6z"/></svg></button></div>
+<input id="camf" type="file" accept="image/*" capture="environment" hidden><input id="file" type="file" accept="image/*" hidden><input id="imp" type="file" accept=".json" hidden>
+<footer>Developed by MJH</footer>
+<dialog id="hdlg"><b>পুরোনো chat</b><div id="list"></div><button id="hclose">বন্ধ করুন</button><footer>Developed by MJH</footer></dialog>
+<dialog id="dlg"><b>API keys</b><div id="keys"></div><input id="nk" type="password" placeholder="AIzaSy..."><button id="add">+ Add New API Key</button>
+<p>Model<input id="model">Fallback model<input id="fallback">System prompt<textarea id="system" rows="4"></textarea>Agent server URL<input id="server">Server token<input id="token" type="password"></p>
+<button id="exp">Export backup</button> <button id="impb">Import</button> <button id="close">Save</button><footer>Developed by MJH</footer></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const cfg=load('cfg',{keys:[],active:0,mode:'direct',model:'gemini-3.5-flash-lite',fallback:'gemini-flash-lite-latest',server:'http://localhost:8000',system:'You are MJH AI. Address the user as "MJH Boss" in every reply. Answer in simple, clear Bengali with English technical terms where helpful. Prioritize accuracy, concepts and practical results.'});
+let chat=load('chat',[]),image=null,ctl=null;
+const save=()=>{try{localStorage.setItem('cfg',JSON.stringify(cfg));localStorage.setItem('chat',JSON.stringify(chat.map((m,i)=>i<chat.length-6?{...m,img:undefined}:m)))}catch{alert('Storage full: export a backup, then tap New.')}};
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hl=c=>c.split(/(\/\/.*|#.*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\b(?:def|class|return|import|from|if|else|for|while|const|let|function|async|await|public|new)\b)/g).map((p,i)=>i%2?`<span class="${/^(\/\/|#)/.test(p)?'c':/^["']/.test(p)?'s':'k'}">${esc(p)}</span>`:esc(p)).join('');
+const tex=(x,b)=>window.katex?katex.renderToString(x,{displayMode:b,throwOnError:false}):esc(x);
+const md=t=>{const M=[];return t.split('```').map((p,i)=>i%2?`<pre><button class="copy">Copy</button>\n<code>${hl(p.replace(/^.*\n/,''))}</code></pre>`:esc(p.replace(/\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$([^$\n]+?)\$/g,(m,a,b,c,d)=>`\u0001${M.push(tex(a||b||c||d,!!(a||b)))-1}\u0001`)).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^#{1,4} (.*)$/gm,'<b>$1</b>').replace(/^[*-] /gm,'• ')).join('').replace(/\u0001(\d+)\u0001/g,(m,i)=>M[i])};
+function bubble(m,i){const d=document.createElement('div');d.className='m '+m.role;d.innerHTML=(m.img?`<img src="${esc(m.img)}">`:'')+md(m.text)+(m.role=='model'&&i!=null?`<div class="acts"><button data-act="copy" data-i="${i}">কপি</button><button data-act="say" data-i="${i}">শুনুন</button>${i==chat.length-1?'<button data-act="redo">আবার</button>':''}</div>`:'');$('chat').append(d);$('chat').scrollTop=1e9;return d}
+const badge=()=>{$('chip').textContent=cfg.model;$('badge').textContent=cfg.mode=='agent'?'Agent server':cfg.keys.length?`Key #${cfg.active+1} Active`:'Add a key in Settings'};
+function render(){$('chat').innerHTML='';chat.forEach(bubble);if(!chat.length)bubble({role:'model',text:'স্বাগতম MJH Boss! কী করতে পারি?'});badge()}
+function keys(){$('keys').innerHTML=cfg.keys.map((k,i)=>`<p><button data-use="${i}">${i==cfg.active?'✅':'Use'} #${i+1} ${esc(k.slice(0,6))}...${esc(k.slice(-3))}</button> <button data-del="${i}">Delete</button></p>`).join('')}
+async function direct(out){
+ if(!cfg.keys.length)throw Error('Settings-এ Gemini API key যোগ করুন।');
+ const contents=chat.filter(m=>!m.err).slice(-20).map(m=>({role:m.role,parts:[{text:m.text||'Describe this image'},...(m.img?[{inlineData:{mimeType:'image/jpeg',data:m.img.split(',')[1]}}]:[])]}));
+ let last;const start=cfg.active;
+  const models=[cfg.model,cfg.fallback].filter(Boolean);let found=false;
+ for(let m=0;m<models.length;m++){const model=models[m];for(const web of cfg.web?[true,false]:[false])for(let n=0;n<cfg.keys.length;n++){
+  const i=(start+n)%cfg.keys.length;let got='',cut='';
+  try{
+   const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','x-goog-api-key':cfg.keys[i]},body:JSON.stringify({systemInstruction:{parts:[{text:cfg.system}]},contents,...(web&&{tools:[{google_search:{}}]})})});
+   if(!r.ok)throw Error(`${r.status}: ${(await r.text()).slice(0,200)}`);
+   cfg.active=i;badge();
+   const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+   for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});const lines=buf.split('\n');buf=lines.pop();
+    for(const l of lines)if(l.startsWith('data:')){const c=JSON.parse(l.slice(5)).candidates?.[0];if(c?.finishReason&&c.finishReason!='STOP')cut=c.finishReason;for(const p of c?.content?.parts||[])if(!p.thought)got+=p.text||'';out(got)}}
+   if(!got)throw Error('Empty response');if(cut)out(got+`\n\n(উত্তর পুরো হয়নি: ${cut}। “আবার” চাপুন।)`);return;
+  }catch(e){if(e.name=='AbortError'||got)throw e;last=e}
+ }
+  if(m==models.length-1&&!found){found=true;try{const j=await(await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000',{signal:ctl.signal,headers:{'x-goog-api-key':cfg.keys[start%cfg.keys.length]}})).json();
+   models.push(...j.models.filter(x=>x.supportedGenerationMethods?.includes('generateContent')).map(x=>x.name.replace('models/','')).filter(x=>/^gemini.*flash/.test(x)&&!/image|tts|audio|live|preview/.test(x)&&!models.includes(x)).sort().reverse().slice(0,3))}catch{}}
+ }
+ const t=last.message;throw Error(/^429/.test(t)?'সব key-এর limit শেষ। কিছুক্ষণ পরে চেষ্টা করুন।':/API.key|^40[13]/i.test(t)?'API key ঠিক নেই। Settings-এ দেখুন।':/fetch/i.test(t)?'Internet connection দেখুন।':t);
+}
+async function agent(out){
+ const m=chat.at(-1);
+ const r=await fetch(cfg.server.replace(/\/$/,'')+'/chat',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','X-Token':cfg.token||''},body:JSON.stringify({message:m.text,image:m.img||null,system:cfg.system,history:chat.slice(0,-1).filter(x=>!x.err).slice(-20).map(x=>({role:x.role,text:x.text}))})});
+ if(!r.ok)throw Error('Server '+r.status+': '+(await r.text()).slice(0,200));out((await r.json()).reply);
+}
+async function send(){
+ if(ctl)return ctl.abort();
+ const text=$('q').value.trim();if(!text&&!image)return;
+ chat.push({role:'user',text,img:image});bubble(chat.at(-1));$('q').value='';image=null;$('thumb').innerHTML='';
+ const reply={role:'model',text:''},d=bubble({role:'model',text:'লিখছি…'});ctl=new AbortController();d.textContent='● ● ●';$('send').classList.add('stop');
+ const out=t=>{reply.text=t;d.innerHTML=md(t);$('chat').scrollTop=1e9};
+ try{await(cfg.mode=='agent'?agent:direct)(out)}catch(e){reply.err=true;out(reply.text+'\n\nMJH Boss, '+(e.name=='AbortError'?'থামানো হয়েছে।':'সমস্যা: '+e.message))}
+ chat.push(reply);ctl=null;$('send').classList.remove('stop');save();render();
+}
+$('send').onclick=send;$('pick').onclick=()=>$('file').click();
+function addImage(f){if(!f?.type.startsWith('image/'))return;const im=new Image();im.onload=()=>{const s=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);image=c.toDataURL('image/jpeg',.75);thumb();URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f)}
+function thumb(){$('thumb').innerHTML=`<img src="${image}"><button id="rot">ঘোরান</button><button id="rm">X</button>`+['সমাধান করো','Summarize','বাংলায় অনুবাদ করো','Text বের করো'].map(x=>`<button data-ask="${x}">${x}</button>`).join('');$('rm').onclick=()=>{image=null;$('thumb').innerHTML=''};$('rot').onclick=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=i.height;c.height=i.width;const x=c.getContext('2d');x.translate(c.width,0);x.rotate(Math.PI/2);x.drawImage(i,0,0);image=c.toDataURL('image/jpeg',.85);thumb()};i.src=image}}
+const old=()=>load('old',[]);
+function archive(list=old()){if(chat.length)list.unshift(chat.map(m=>({...m,img:undefined})));try{localStorage.setItem('old',JSON.stringify(list.slice(0,20)))}catch{}}
+$('hist').onclick=()=>{$('list').innerHTML=old().map((c,i)=>`<p><button data-open="${i}">${esc((c[0]?.text||'ছবি').slice(0,40))}</button></p>`).join('')||'<p>এখনো কিছু নেই</p>';$('hdlg').showModal()};
+$('hclose').onclick=()=>$('hdlg').close();
+$('web').classList.toggle('on',!!cfg.web);$('web').onclick=()=>{cfg.web=!cfg.web;$('web').classList.toggle('on',cfg.web);save()};
+document.addEventListener('click',e=>{const{act,i,open}=e.target.dataset;
+ if(open&&!ctl){const l=old(),[c]=l.splice(+open,1);archive(l);chat=c;save();render();$('hdlg').close()}
+ if(!act||ctl)return;
+ if(act=='copy'){window.Android?Android.copy(chat[i].text):navigator.clipboard.writeText(chat[i].text);e.target.textContent='হয়েছে'}
+ if(act=='say'){const t=chat[i].text.replace(/```[\s\S]*?```|[*#`$]/g,'');if(window.Android)Android.speak(t);else{speechSynthesis.cancel();speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(t),{lang:'bn-BD'}))}}
+ if(act=='redo'&&chat.at(-2)?.role=='user'){chat.pop();const u=chat.pop();$('q').value=u.text;image=u.img||null;render();send()}
+});
+if(window.Android&&!Android.listen){$('mic').remove();document.head.insertAdjacentHTML('beforeend','<style>[data-act=say]{display:none}</style>')}
+window.heard=t=>$('q').value+=t;
+$('camb').onclick=()=>$('camf').click();$('camf').onchange=e=>{addImage(e.target.files[0]);e.target.value=''};
+$('mic').onclick=()=>{if(window.Android)return Android.listen();const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return alert('Voice input এখানে চলে না');const r=new R();r.lang='bn-BD';r.onresult=e=>heard(e.results[0][0].transcript);r.start()};
+$('go').onclick=()=>$('splash').remove();$('chip').onclick=()=>$('gear').click();
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ask]')?.dataset.ask;if(!a)return;$('splash')?.remove();if(a=='@image')$('pick').click();else if(a=='@agent'){$('mode').value=cfg.mode='agent';badge();save()}else{$('q').value=a;$('q').focus()}});
+$('file').onchange=e=>{addImage(e.target.files[0]);e.target.value=''};
+document.ondragover=e=>e.preventDefault();document.ondrop=e=>{e.preventDefault();addImage(e.dataTransfer.files[0])};
+document.onclick=e=>{const t=e.target,d=t.dataset;if(t.className=='copy'){const c=t.parentNode.querySelector('code').textContent;window.Android?Android.copy(c):navigator.clipboard.writeText(c);t.textContent='Copied'}
+ if(d.use){cfg.active=+d.use;keys();badge();save()}if(d.del){cfg.keys.splice(+d.del,1);cfg.active=0;keys();badge();save()}};
+$('gear').onclick=()=>{for(const f of ['model','fallback','system','server','token'])$(f).value=cfg[f]||'';keys();$('dlg').showModal()};
+$('add').onclick=()=>{const k=$('nk').value.trim();if(k){cfg.keys.push(k);$('nk').value='';keys();badge();save()}};
+$('close').onclick=()=>{for(const f of ['model','fallback','system','server','token'])cfg[f]=$(f).value.trim();save();$('dlg').close()};
+$('mode').value=cfg.mode;$('mode').onchange=e=>{cfg.mode=e.target.value;badge();save()};
+$('new').onclick=()=>{if(!ctl&&confirm('Chat মুছে নতুন শুরু করবেন?')){if(cfg.mode=='agent')fetch(cfg.server.replace(/\/$/,'')+'/learn',{method:'POST',headers:{'Content-Type':'application/json','X-Token':cfg.token||''},body:JSON.stringify({history:chat.filter(m=>!m.err).map(m=>({role:m.role,text:m.text}))})}).catch(()=>{});archive();chat=[];save();render()}};
+$('exp').onclick=()=>{const j=JSON.stringify(chat);if(window.Android)return Android.share(j);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));a.download='mjh-chat.json';a.click()};
+$('impb').onclick=()=>$('imp').click();
+$('imp').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(!Array.isArray(j)||!j.every(m=>['user','model'].includes(m.role)&&typeof m.text=='string'))throw 0;chat=j;save();render()}catch{alert('ভুল backup file')}e.target.value=''};
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+render();if(chat.length)$('splash').remove();
+</script></body></html>
+<!-- Developed by MJH -->

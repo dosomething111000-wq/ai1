@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+litellm
+python-dotenv
+ddgs
+# Developed by MJH
